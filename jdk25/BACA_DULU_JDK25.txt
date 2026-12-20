@@ -1,0 +1,90 @@
+BACA DULU - cabang rsam-jdk25 (salinan UJI untuk JDK 25)
+=========================================================
+
+TUJUAN
+Salinan cabang rsam untuk mencoba SIMRS Khanza di JDK 25, tanpa mengganggu
+cabang rsam. Source Java TIDAK diubah dari rsam (commit 6470a8d2f). Pengaturan
+Java proyek tetap 1.8 (javac.source/target=1.8): kode dikompilasi seperti
+biasa, yang berbeda hanya JDK yang menjalankannya.
+
+YANG DITAMBAH / DIUBAH (hanya 5 berkas)
+  1. manifest.mf                   baru  Add-Opens dan Enable-Native-Access
+                                         untuk jalan lewat "java -jar"
+  2. nbproject/project.properties  ubah  hanya baris run.jvmargs
+                                         (flag untuk tombol Run di NetBeans)
+  3. jdk25/JALANKAN_JDK25.bat      baru  menjalankan jar dengan flag JDK 25
+  4. jdk25/UJI_SIMULASI_JDK15.bat  baru  uji awal memakai JDK 15 yang ada
+  5. jdk25/BACA_DULU_JDK25.txt     baru  berkas ini
+
+JANGAN digabung (merge) ke cabang rsam. run.jvmargs di sini berisi opsi
+--enable-native-access yang tidak dikenal JDK 15, sehingga JDK 15 menolak
+start. Cabang rsam tetap untuk JDK 15.
+
+FLAG YANG DIPAKAI
+  --add-opens java.base/java.lang=ALL-UNNAMED
+        Pustaka lama di lib\ memakai refleksi ke java.lang. JDK 15 hanya
+        memperingatkan; JDK 17+ menolak. Ini juga yang dipakai upstream.
+  --enable-native-access=ALL-UNNAMED
+        JDK 24+ memberi peringatan untuk pustaka yang memuat kode native
+        (JavaFX, JNA, dll). Opsi ini tidak ada di JDK 15.
+  -Dfile.encoding=UTF-8
+        UTF-8 sudah bawaan JDK 18+; ditulis eksplisit agar jelas. Untuk
+        meniru perilaku lama Windows (Cp1252) pakai COMPAT.
+
+LANGKAH
+  A. GitHub Desktop: Fetch origin, lalu Current Branch > rsam-jdk25.
+  B. Pasang JDK 25 (mis. Temurin atau Oracle). JANGAN hapus JDK 15.
+  C. Pakai NetBeans 27 atau lebih baru. Cara paling sederhana: jalankan
+     NetBeans dengan JDK 25 (netbeans.conf: netbeans_jdkhome="...jdk-25").
+     Alternatif: Tools > Java Platforms > Add Platform, lalu Project
+     Properties > Libraries > Java Platform. Dengan cara ini, lihat di
+     jendela Output versi javac yang dipakai.
+  D. Clean and Build. Peringatan "source value 8 is obsolete" itu NORMAL
+     (proyek memang tetap di 1.8).
+  E. Edit baris  set "JDK25=..."  di jdk25\JALANKAN_JDK25.bat, lalu jalankan
+     dari jendela CMD. Keluaran disimpan di jdk25\log_jdk25.txt.
+  F. Atau tombol Run di NetBeans (memakai run.jvmargs di atas).
+
+DAFTAR UJI
+  - Login, rawat jalan, rawat inap, IGD, kasir/billing.
+  - Cetak laporan Jasper: ke layar, PDF, dan printer sungguhan.
+  - Ekspor CSV/teks: cek karakter khusus (derajat, mu, huruf beraksen).
+  - Bridging: BPJS, Satu Sehat, INA-CBG (cek koneksi HTTPS/sertifikat).
+  - Yang memakai JavaFX/WebView: iCare BPJS, INA-CBG Hybrid, Orthanc,
+    dialog kepegawaian.
+  - Kamera, scanner, sidik jari, dan perangkat lain bila dipakai.
+
+BILA ADA MASALAH
+  - InaccessibleObjectException / "does not open": buka baris BUKA tambahan di
+    JALANKAN_JDK25.bat (hapus "rem "). Kirim log bila masih gagal.
+  - Karakter aneh di berkas hasil ekspor: ganti ENC menjadi COMPAT.
+  - Laporan/cetak error: catat nama laporan dan kirim log.
+  - Kembali ke semula: pilih cabang rsam di GitHub Desktop dan pakai JDK 15.
+
+UJI AWAL TANPA JDK 25
+  jdk25\UJI_SIMULASI_JDK15.bat menjalankan aplikasi dengan JDK 15 yang ada
+  tetapi memakai --illegal-access=deny dan UTF-8, meniru sifat JDK 17+/18+.
+  Fitur yang rusak di sana hampir pasti rusak juga di JDK 25.
+
+HASIL UJI PEMBUAT (sandbox Linux, OpenJDK 25.0.5, MariaDB 10.11 uji)
+  LULUS  Kompilasi seluruh source rsam (1695 berkas .java) dengan javac JDK 25
+         -source 8 -target 8: 0 galat, bytecode versi 52 (Java 8), 0 peringatan
+         "removal" (tidak ada API yang akan dihapus).
+  LULUS  14 form dibuka dan datanya dimuat dari DB uji di JDK 25 (rekam medis,
+         surat persetujuan, DlgCariPasien): 14/14, tanpa peringatan JVM.
+  LULUS  10 laporan .jasper dimuat, diisi, dan diekspor ke PDF di JDK 25
+         (tanpa data baris; hanya memeriksa pemuatan dan tata letak).
+  LULUS  Atribut Add-Opens di manifest berfungsi di JDK 25 (jar uji kecil).
+  TERLIHAT  Tanpa --enable-native-access, JDK 25 mencetak 4 baris WARNING dari
+         pemuat native JavaFX; dengan flag, peringatan hilang.
+  CATATAN  Form di atas juga lulus di JDK 25 TANPA --add-opens, jadi flag itu
+         hanya pencegahan untuk pustaka lama; belum ada bukti ia diperlukan.
+
+BELUM DIUJI (silakan diuji di PC Anda)
+  - Login dan menu utama: JavaFX di lib\ memakai pustaka native Windows (.dll), tidak bisa
+    jalan di Linux sandbox (di JDK 21 juga gagal sama).
+  - Printer sungguhan, kamera, scanner, sidik jari.
+  - Bridging BPJS / Satu Sehat / INA-CBG dan sertifikat HTTPS.
+  - WebView (iCare BPJS, INA-CBG Hybrid) dan Orthanc.
+  - Berkas .bat belum dijalankan di Windows; NetBeans 27+ belum dicoba.
+  - UJI_SIMULASI_JDK15.bat (JDK 15 tidak ada di sandbox).
