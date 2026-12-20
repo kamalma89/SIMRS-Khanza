@@ -1,71 +1,99 @@
-BACA DULU - cabang rsam-jdk25 (salinan UJI untuk JDK 25)
-=========================================================
-
-TUJUAN
-Salinan cabang rsam untuk mencoba SIMRS Khanza di JDK 25, tanpa mengganggu
-cabang rsam. Source Java TIDAK diubah dari rsam (commit 6470a8d2f). Pengaturan
-Java proyek tetap 1.8 (javac.source/target=1.8): kode dikompilasi seperti
-biasa, yang berbeda hanya JDK yang menjalankannya.
-
-YANG DITAMBAH / DIUBAH (hanya 5 berkas)
-  1. manifest.mf                   baru  Add-Opens dan Enable-Native-Access
-                                         untuk jalan lewat "java -jar"
-  2. nbproject/project.properties  ubah  hanya baris run.jvmargs
-                                         (flag untuk tombol Run di NetBeans)
-  3. jdk25/JALANKAN_JDK25.bat      baru  menjalankan jar dengan flag JDK 25
-  4. jdk25/UJI_SIMULASI_JDK15.bat  baru  uji awal memakai JDK 15 yang ada
-  5. jdk25/BACA_DULU_JDK25.txt     baru  berkas ini
-
-JANGAN digabung (merge) ke cabang rsam. run.jvmargs di sini berisi opsi
---enable-native-access yang tidak dikenal JDK 15, sehingga JDK 15 menolak
-start. Cabang rsam tetap untuk JDK 15.
-
-FLAG YANG DIPAKAI
-  --add-opens java.base/java.lang=ALL-UNNAMED
-        Pustaka lama di lib\ memakai refleksi ke java.lang. JDK 15 hanya
-        memperingatkan; JDK 17+ menolak. Ini juga yang dipakai upstream.
-  --enable-native-access=ALL-UNNAMED
-        JDK 24+ memberi peringatan untuk pustaka yang memuat kode native
-        (JavaFX, JNA, dll). Opsi ini tidak ada di JDK 15.
-  -Dfile.encoding=UTF-8
-        UTF-8 sudah bawaan JDK 18+; ditulis eksplisit agar jelas. Untuk
-        meniru perilaku lama Windows (Cp1252) pakai COMPAT.
-
-LANGKAH
-  A. GitHub Desktop: Fetch origin, lalu Current Branch > rsam-jdk25.
-  B. Pasang JDK 25 (mis. Temurin atau Oracle). JANGAN hapus JDK 15.
-  C. Pakai NetBeans 27 atau lebih baru. Cara paling sederhana: jalankan
-     NetBeans dengan JDK 25 (netbeans.conf: netbeans_jdkhome="...jdk-25").
-     Alternatif: Tools > Java Platforms > Add Platform, lalu Project
-     Properties > Libraries > Java Platform. Dengan cara ini, lihat di
-     jendela Output versi javac yang dipakai.
-  D. Clean and Build. Peringatan "source value 8 is obsolete" itu NORMAL
-     (proyek memang tetap di 1.8).
-  E. Edit baris  set "JDK25=..."  di jdk25\JALANKAN_JDK25.bat, lalu jalankan
-     dari jendela CMD. Keluaran disimpan di jdk25\log_jdk25.txt.
-  F. Atau tombol Run di NetBeans (memakai run.jvmargs di atas).
-
-DAFTAR UJI
-  - Login, rawat jalan, rawat inap, IGD, kasir/billing.
-  - Cetak laporan Jasper: ke layar, PDF, dan printer sungguhan.
-  - Ekspor CSV/teks: cek karakter khusus (derajat, mu, huruf beraksen).
-  - Bridging: BPJS, Satu Sehat, INA-CBG (cek koneksi HTTPS/sertifikat).
-  - Yang memakai JavaFX/WebView: iCare BPJS, INA-CBG Hybrid, Orthanc,
-    dialog kepegawaian.
-  - Kamera, scanner, sidik jari, dan perangkat lain bila dipakai.
-
-BILA ADA MASALAH
-  - InaccessibleObjectException / "does not open": buka baris BUKA tambahan di
-    JALANKAN_JDK25.bat (hapus "rem "). Kirim log bila masih gagal.
-  - Karakter aneh di berkas hasil ekspor: ganti ENC menjadi COMPAT.
-  - Laporan/cetak error: catat nama laporan dan kirim log.
-  - Kembali ke semula: pilih cabang rsam di GitHub Desktop dan pakai JDK 15.
-
-UJI AWAL TANPA JDK 25
-  jdk25\UJI_SIMULASI_JDK15.bat menjalankan aplikasi dengan JDK 15 yang ada
-  tetapi memakai --illegal-access=deny dan UTF-8, meniru sifat JDK 17+/18+.
-  Fitur yang rusak di sana hampir pasti rusak juga di JDK 25.
-
+BACA DULU - cabang rsam-jdk25 (salinan UJI untuk JDK 25)
+=========================================================
+
+TUJUAN
+Salinan cabang rsam untuk mencoba SIMRS Khanza di JDK 25, tanpa mengganggu
+cabang rsam. Source Java sama dengan rsam (commit 6470a8d2f), KECUALI dua
+berkas hak akses (fungsi/akses.java dan setting/DlgUser.java) yang sudah
+digabung dengan versi terbaru upstream; lihat bagian HAK AKSES di bawah.
+Pengaturan Java proyek tetap 1.8 (javac.source/target=1.8): kode dikompilasi
+seperti biasa, yang berbeda hanya JDK yang menjalankannya.
+
+YANG DITAMBAH / DIUBAH (9 berkas dibanding rsam)
+  1. manifest.mf                   baru  Add-Opens dan Enable-Native-Access
+                                         untuk jalan lewat "java -jar"
+  2. nbproject/project.properties  ubah  hanya baris run.jvmargs
+                                         (flag untuk tombol Run di NetBeans)
+  3. jdk25/JALANKAN_JDK25.bat      baru  menjalankan jar dengan flag JDK 25
+  4. jdk25/UJI_SIMULASI_JDK15.bat  baru  uji awal memakai JDK 15 yang ada
+  5. jdk25/BACA_DULU_JDK25.txt     baru  berkas ini
+  6. src/fungsi/akses.java         ubah  + 38 hak upstream, 12 hak rsam tetap
+  7. src/setting/DlgUser.java      ubah  idem (tabel, INSERT, UPDATE, salin hak)
+  8. sql/9_akses_upstream/01_hak_akses_user_upstream.sql
+                                   baru  tambah 38 kolom hak di tabel user
+  9. sql/README.txt                ubah  mencatat berkas SQL no. 8
+
+JANGAN digabung (merge) ke cabang rsam. run.jvmargs di sini berisi opsi
+--enable-native-access yang tidak dikenal JDK 15, sehingga JDK 15 menolak
+start. Cabang rsam tetap untuk JDK 15.
+
+HAK AKSES (akses.java dan DlgUser.java) - BACA SEBELUM MEMBUKA APLIKASI
+  Kedua berkas ini diperbarui dari upstream (mas-elkhanza/simrs-khanza) dengan
+  tetap mempertahankan 12 hak buatan rsam: penandaan_lokasi_luka,
+  catatan_durante_anestesi, catatan_observasi_ruang_pulih,
+  skor_padss_pasca_anestesi, pelaksanaan_pencegahan_jatuh_{dewasa,anak,
+  lansia,neonatus,geriatri,psikiatri}, handover, validasi_handover.
+  - WAJIB jalankan sql\9_akses_upstream\01_hak_akses_user_upstream.sql pada
+    database SEBELUM aplikasi hasil build cabang ini dibuka. Tanpa itu
+    akses.setData() gagal ("Column ... not found") dan LOGIN GAGAL, karena
+    akses.java membaca semua kolom hak dari tabel user. Skrip aman diulang
+    (ADD COLUMN IF NOT EXISTS, butuh MariaDB 10.0.2 atau lebih baru).
+  - Untuk uji, pakai database SALINAN, bukan database produksi. Backup dulu.
+  - Ada 38 hak baru dari upstream (pcra_icra_*, rekap_kepatuhan_*,
+    hasil_usg_*, hasil_spirometri, laporan_meso, dan lain-lain). Formnya belum
+    ada di rsam, jadi hak itu belum berpengaruh apa pun; barisnya hanya muncul
+    sebagai kolom baru di form Hak Akses User.
+  - Nama kolom DB 12 hak rsam TIDAK berubah. Yang bergeser hanya nomor kolom
+    di tabel DlgUser (dari 1227-1238 menjadi 1265-1276), sebab 38 hak upstream
+    disisipkan lebih dulu. Hak yang sudah tersimpan di DB tidak terpengaruh.
+  - Jangan digabung ke rsam kecuali SQL di atas sudah dijalankan di DB rsam.
+
+FLAG YANG DIPAKAI
+  --add-opens java.base/java.lang=ALL-UNNAMED
+        Pustaka lama di lib\ memakai refleksi ke java.lang. JDK 15 hanya
+        memperingatkan; JDK 17+ menolak. Ini juga yang dipakai upstream.
+  --enable-native-access=ALL-UNNAMED
+        JDK 24+ memberi peringatan untuk pustaka yang memuat kode native
+        (JavaFX, JNA, dll). Opsi ini tidak ada di JDK 15.
+  -Dfile.encoding=UTF-8
+        UTF-8 sudah bawaan JDK 18+; ditulis eksplisit agar jelas. Untuk
+        meniru perilaku lama Windows (Cp1252) pakai COMPAT.
+
+LANGKAH
+  A. GitHub Desktop: Fetch origin, lalu Current Branch > rsam-jdk25.
+  B. Pasang JDK 25 (mis. Temurin atau Oracle). JANGAN hapus JDK 15.
+  C. Pakai NetBeans 27 atau lebih baru. Cara paling sederhana: jalankan
+     NetBeans dengan JDK 25 (netbeans.conf: netbeans_jdkhome="...jdk-25").
+     Alternatif: Tools > Java Platforms > Add Platform, lalu Project
+     Properties > Libraries > Java Platform. Dengan cara ini, lihat di
+     jendela Output versi javac yang dipakai.
+  D. Clean and Build. Peringatan "source value 8 is obsolete" itu NORMAL
+     (proyek memang tetap di 1.8).
+  E. Edit baris  set "JDK25=..."  di jdk25\JALANKAN_JDK25.bat, lalu jalankan
+     dari jendela CMD. Keluaran disimpan di jdk25\log_jdk25.txt.
+  F. Atau tombol Run di NetBeans (memakai run.jvmargs di atas).
+
+DAFTAR UJI
+  - Login, rawat jalan, rawat inap, IGD, kasir/billing.
+  - Cetak laporan Jasper: ke layar, PDF, dan printer sungguhan.
+  - Ekspor CSV/teks: cek karakter khusus (derajat, mu, huruf beraksen).
+  - Bridging: BPJS, Satu Sehat, INA-CBG (cek koneksi HTTPS/sertifikat).
+  - Yang memakai JavaFX/WebView: iCare BPJS, INA-CBG Hybrid, Orthanc,
+    dialog kepegawaian.
+  - Kamera, scanner, sidik jari, dan perangkat lain bila dipakai.
+
+BILA ADA MASALAH
+  - InaccessibleObjectException / "does not open": buka baris BUKA tambahan di
+    JALANKAN_JDK25.bat (hapus "rem "). Kirim log bila masih gagal.
+  - Karakter aneh di berkas hasil ekspor: ganti ENC menjadi COMPAT.
+  - Laporan/cetak error: catat nama laporan dan kirim log.
+  - Kembali ke semula: pilih cabang rsam di GitHub Desktop dan pakai JDK 15.
+
+UJI AWAL TANPA JDK 25
+  jdk25\UJI_SIMULASI_JDK15.bat menjalankan aplikasi dengan JDK 15 yang ada
+  tetapi memakai --illegal-access=deny dan UTF-8, meniru sifat JDK 17+/18+.
+  Fitur yang rusak di sana hampir pasti rusak juga di JDK 25.
+
 HASIL UJI PEMBUAT (sandbox Linux, OpenJDK 25.0.5, MariaDB 10.11 uji)
   LULUS  Kompilasi seluruh source rsam (1695 berkas .java) dengan javac JDK 25
          -source 8 -target 8: 0 galat, bytecode versi 52 (Java 8), 0 peringatan
@@ -80,7 +108,29 @@ HASIL UJI PEMBUAT (sandbox Linux, OpenJDK 25.0.5, MariaDB 10.11 uji)
   CATATAN  Form di atas juga lulus di JDK 25 TANPA --add-opens, jadi flag itu
          hanya pencegahan untuk pustaka lama; belum ada bukti ia diperlukan.
 
+HASIL UJI HAK AKSES (DB uji MariaDB 10.11, tabel user MyISAM, JDK 25)
+  LULUS  akses.java dan DlgUser.java dikompilasi -source 8 -target 8: 0 galat.
+  LULUS  Sebelum SQL (tabel user 1237 kolom): akses.setData() mencetak galat
+         kolom tidak ada, jadi SQL memang wajib.
+  LULUS  SQL dijalankan 2 kali: tabel user menjadi 1275 kolom (2 kunci + 1273
+         hak); skema setelah jalan ke-1 dan ke-2 identik.
+  LULUS  Dengan pola hak ACAK (636 true, 637 false) pada 1273 hak:
+         - Simpan user baru (INSERT posisional): berhasil, semua hak false.
+         - Muat tabel: 1273 sel cocok dengan DB; daftar muat di tampil()
+           memuat tepat 1273 hak, tanpa ganda atau hilang.
+         - Judul kolom: 12 hak rsam dan 5 hak upstream cocok dengan hak-nya.
+         - Edit: DB dibalik lalu Edit menulis ulang, 1273 kolom kembali sama.
+         - Salin hak akses antar user: 1273 kolom sama dengan sumber.
+         - akses.setData() lalu get<hak>(): semua cocok dengan DB.
+  CATATAN  4 hak (pengkajian_askep, 10_obat_terbanyak_poli,
+         penilaian_medis_hemodialisa, laporan_anestesi) tidak punya getter di
+         akses.java. Sudah begitu di versi dasar, rsam, dan upstream; bukan
+         akibat penggabungan.
+
 BELUM DIUJI (silakan diuji di PC Anda)
+  - Hak akses pada database RSAM asli Anda (hanya diuji di DB uji buatan).
+  - Tampilan form Hak Akses User di layar (lebar kolom 1265-1276 dll).
+  - MariaDB/MySQL lama: ADD COLUMN IF NOT EXISTS butuh MariaDB 10.0.2 ke atas.
   - Login dan menu utama: JavaFX di lib\ memakai pustaka native Windows (.dll), tidak bisa
     jalan di Linux sandbox (di JDK 21 juga gagal sama).
   - Printer sungguhan, kamera, scanner, sidik jari.

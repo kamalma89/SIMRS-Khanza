@@ -25,6 +25,10 @@ URUTAN (jalankan berurutan menurut nomor folder, lalu nama berkas)
   8_pelaksanaan_edukasi/01_metode_edukasi.sql
       Metode edukasi pada Pelaksanaan Informasi dan Edukasi diperluas menjadi 7 pilihan
       (Ceramah, Diskusi, Demonstrasi, Simulasi, Observasi, Praktik Langsung, Lain-lain)
+  9_akses_upstream/01_hak_akses_user_upstream.sql
+      38 kolom hak akses baru dari upstream pada tabel user. Hanya untuk cabang
+      rsam-jdk25: akses.java dan DlgUser.java di cabang itu sudah menyertakannya.
+      WAJIB dijalankan sebelum aplikasi hasil build cabang itu dibuka.
 
 CARA MENJALANKAN
   Pilih database SIMRS yang dipakai (USE nama_database;) lalu jalankan skrip
