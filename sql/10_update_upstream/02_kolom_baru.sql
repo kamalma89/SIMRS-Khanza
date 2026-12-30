@@ -1,7 +1,9 @@
 -- =====================================================================
--- SIMRS Khanza - cabang rsam-jdk25 : kolom baru pada tabel yang sudah ada (3240 kolom)
--- Urutan kolom mengikuti upstream (AFTER). Tabel hak akses `user` ada di 03_hak_akses_user_lanjutan.sql.
--- TIDAK DITAMBAHKAN untuk 7 tabel yang formnya masih versi rsam (INSERT posisional):
+-- SIMRS Khanza - cabang rsam-jdk25 : kolom baru pada tabel yang sudah ada (3421 kolom)
+-- Urutan kolom mengikuti upstream (AFTER). Tabel hak akses `user` ada di 04_hak_akses_user_lanjutan.sql.
+-- Khusus 7 tabel form penilaian awal ranap/kebidanan/bayi (INSERT posisional di form), kolom baru
+-- dipasang di AKHIR tabel tanpa AFTER, sehingga urutannya: kolom lama, 7 kolom perencanaan pulang rsam
+-- (sql/3_perencanaan_pulang, hanya tabel dewasa dan kebidanan), lalu kolom baru upstream. Urutan ini WAJIB.
 --   penilaian_awal_keperawatan_kebidanan_ranap, penilaian_awal_keperawatan_ranap, penilaian_awal_keperawatan_ranap_bayi, penilaian_awal_keperawatan_ranap_bayi_masalah, penilaian_awal_keperawatan_ranap_bayi_rencana, penilaian_awal_keperawatan_ranap_masalah, penilaian_awal_keperawatan_ranap_rencana
 -- Sumber : selisih sik.sql upstream mas-elkhanza/simrs-khanza (commit ae52197de7 -> b466f50655, 10 Nov - 30 Des 2026).
 -- Aman dijalankan berulang (IF NOT EXISTS / IF EXISTS). Butuh MariaDB 10.0.2 ke atas.
@@ -1316,6 +1318,76 @@ ALTER TABLE `penilaian_awal_keperawatan_kebidanan`
   ADD COLUMN IF NOT EXISTS `id_observation_obstetri_ketuban` varchar(40) DEFAULT '' AFTER `id_observation_obstetri_serviks`,
   ADD COLUMN IF NOT EXISTS `id_observation_obstetri_panggul` varchar(40) DEFAULT '' AFTER `id_observation_obstetri_ketuban`;
 
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap`
+  ADD COLUMN IF NOT EXISTS `id_observation_informasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_keluhan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rpk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_psk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rp` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_alergi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_komplikasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_menstruasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_perkawinan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_gpa` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_hpht` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_usia_kehamilan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tp` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_imunisasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_anc` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kb` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_ginekologi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kebiasaan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_mental` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_keadaan_umum` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_gcs` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_td` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_nadi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rr` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_suhu` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_spo2` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_bb` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tb` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_lila` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tfu` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_djj` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_penunjang` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kepala_wajah` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_mata` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_hidung` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_telinga` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_mulut` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_leher` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_dada` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_perut` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_genitalia` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_ekstrimitas_umum` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_fungsi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_ekstrimitas` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_koordinasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kondisi_psiko` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_perilaku` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_gangguan_jiwa` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_hubungan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tinggal_dengan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kepercayaan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pendidikan_pj` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_edukasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_nyeri` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_jatuh` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_condition_masalah` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_careplan_rencana` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_composition` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri_letak` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri_penurunan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri_his` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri_portio` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri_serviks` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri_ketuban` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_obstetri_panggul` varchar(40) DEFAULT '';
+
 ALTER TABLE `penilaian_awal_keperawatan_ralan`
   ADD COLUMN IF NOT EXISTS `id_observation_informasi` varchar(40) DEFAULT '' AFTER `nip`,
   ADD COLUMN IF NOT EXISTS `id_observation_td` varchar(40) DEFAULT '' AFTER `id_observation_informasi`,
@@ -1473,6 +1545,128 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_gigi`
 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_psikiatri`
   ADD COLUMN IF NOT EXISTS `id_careplan_rencana` varchar(40) DEFAULT '' AFTER `kode_rencana`;
 
+ALTER TABLE `penilaian_awal_keperawatan_ranap`
+  ADD COLUMN IF NOT EXISTS `id_observation_informasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rps` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rpd` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rpk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rpo` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_riwayat_tindakan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_alat_bantu` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kehamilan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_alergi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_merokok` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_alkohol` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_narkoba` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_olahraga` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_mental` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_keadaan_umum` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_gcs` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_td` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_nadi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rr` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_suhu` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_spo2` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_bb` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tb` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kepala_wajah` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_leher` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_saraf_pusat` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kardiovaskuler` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_respirasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_mulut_tenggorokan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_abdomen` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_penglihatan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pendengaran` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_neurologi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_integumen` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_muskuloskeletal` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_eliminasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_adl` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pola_nutrisi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pola_tidur` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_fungsi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_ekstrimitas` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_koordinasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kondisi_psiko` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_gangguan_jiwa` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_perilaku` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_hubungan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tinggal_dengan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kepercayaan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pendidikan_pj` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_edukasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_nyeri` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_jatuh_morse` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_jatuh_sydney` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_careplan_rencana` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_composition` varchar(40) DEFAULT '';
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi`
+  ADD COLUMN IF NOT EXISTS `id_observation_informasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rps` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rpd` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rpk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rpo` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_alergi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tumbuh_kembang` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_urutan_anak` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_riwayat_kelahiran` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_bb_lahir` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pb_lahir` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kesadaran` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_gcs` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_td` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_rr` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_suhu` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_nadi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_bb` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tb` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_lp` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_lk` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_ld` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kepala_wajah` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_leher` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_saraf_pusat` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kardiovaskuler` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_respirasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_mulut_tenggorokan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_abdomen` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_neurologi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_penglihatan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pendengaran` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_integumen` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_muskuloskeletal` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_eliminasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kondisi_psiko` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_perilaku` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_gangguan_jiwa` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_hubungan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_tinggal_dengan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pekerjaan_pj` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kepercayaan` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_pendidikan_pj` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_edukasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_kebutuhan_edukasi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_humptydumpty` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_nyeri` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_observation_perencanaan_pulang` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_careplan_rencana` varchar(40) DEFAULT '',
+  ADD COLUMN IF NOT EXISTS `id_composition` varchar(40) DEFAULT '';
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi_masalah`
+  ADD COLUMN IF NOT EXISTS `id_condition_masalah` varchar(40) DEFAULT '';
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi_rencana`
+  ADD COLUMN IF NOT EXISTS `id_careplan_rencana` varchar(40) DEFAULT '';
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_masalah`
+  ADD COLUMN IF NOT EXISTS `id_condition_masalah` varchar(40) DEFAULT '';
+
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus`
   ADD COLUMN IF NOT EXISTS `id_observation_cara_masuk` varchar(40) DEFAULT '' AFTER `kd_dokter`,
   ADD COLUMN IF NOT EXISTS `id_observation_informasi` varchar(40) DEFAULT '' AFTER `id_observation_cara_masuk`,
@@ -1537,6 +1731,9 @@ ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus_masalah`
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus_rencana`
   ADD COLUMN IF NOT EXISTS `id_careplan_rencana` varchar(40) DEFAULT '' AFTER `kode_rencana`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_rencana`
+  ADD COLUMN IF NOT EXISTS `id_careplan_rencana` varchar(40) DEFAULT '';
 
 ALTER TABLE `penilaian_bayi_baru_lahir`
   ADD COLUMN IF NOT EXISTS `id_observation_penyakit_ibu` varchar(40) DEFAULT '' AFTER `tatalaksana`,

@@ -37,14 +37,27 @@ PEMBARUAN UPSTREAM (30 Des 2026, commit upstream b466f50655)
     di database (urutan di sql\README.txt). Tanpa itu login gagal dan banyak form SATUSEHAT
     baru gagal simpan. Cadangkan database dan coba dulu di salinan.
   - Tetap versi rsam (konflik dengan perubahan upstream, kode + form + laporan satu paket):
-      RMPenilaianAwalKeperawatanRanap, RMPenilaianAwalKeperawatanKebidananRanap,
-      RMPenilaianAwalKeperawatanRanapBayiAnak, SuratPersetujuanPenolakanTindakan,
-      SuratPersetujuanUmum, dan 6 laporan jasper risiko jatuh (anak, dewasa, geriatri,
-      lansia, psikiatri, neonatus).
-    Akibat: kolom id_* SATUSEHAT TIDAK ditambahkan pada tabel penilaian_awal_keperawatan_ranap,
-    ..._kebidanan_ranap, ..._ranap_bayi (+masalah/rencana), karena INSERT posisional versi rsam
-    akan gagal bila kolom bertambah. Pengiriman Composition/Observation SATUSEHAT untuk tiga
-    form itu belum tersedia sampai form-nya digabung ulang dengan versi upstream.
+      SuratPersetujuanPenolakanTindakan, SuratPersetujuanUmum, dan 6 laporan jasper
+      risiko jatuh (anak, dewasa, geriatri, lansia, psikiatri, neonatus).
+  - Tiga form rawat inap SUDAH digabung ulang dengan versi upstream (31 Des 2026), jadi
+    pengiriman SATUSEHAT (Composition/Observation) untuk ketiganya tersedia:
+      RMPenilaianAwalKeperawatanRanap, RMPenilaianAwalKeperawatanKebidananRanap
+        = kode upstream + kustom rsam: 7 isian Perencanaan Pulang (form, simpan/ubah,
+          tampil, ekspor HTML/CSV, cetak). Cetak "Laporan" memakai laporan gabungan rsam
+          (rptCetakPenilaianAwalKeperawatanRanap, rptCetakPenilaianAwalKebidananRanap,
+          keduanya memuat blok IX. PERENCANAAN PULANG).
+      RMPenilaianAwalKeperawatanRanapBayiAnak = persis versi upstream (laporan bawaannya
+        rptCetakPenilaianAwalKeperawatanRanapBayiAnak sudah memuat Perencanaan Pulang).
+    Syarat: kolom id_* SATUSEHAT pada 7 tabel (penilaian_awal_keperawatan_ranap,
+    ..._kebidanan_ranap, ..._ranap_bayi, dan tabel _masalah/_rencana-nya) ditambahkan oleh
+    sql\10_update_upstream\02_kolom_baru.sql DI UJUNG tabel, setelah 7 kolom perencanaan pulang
+    rsam. Urutan ini WAJIB (INSERT posisional); jangan menambah kolom lain di tengah tabel.
+    Catatan cetak: laporan TTE (PDF E-Sign / Sertisign) untuk Ranap dan Kebidanan tetap
+    versi upstream dan belum memuat blok Perencanaan Pulang rsam. Cetak Ranap rsam tidak
+    lagi memanggil rptCetakPenilaianAwalKeperawatanRanap2 (isinya sudah di laporan gabungan).
+    rptCetakPenilaianAwalKeperawatanRalanAnak dikembalikan ke versi upstream: versi rsam
+    meminta 7 kolom perencanaan pulang yang tidak ada di query form Ralan, sehingga cetak
+    form Ralan Bayi/Anak akan gagal ("Unknown column name").
   - setting/database.xml tetap versi rsam (versi upstream berisi alamat contoh "tanyakemkes").
   - Upstream menghapus sekitar 600 berkas (gambar unggahan pasien, cadangan .php~, ebook, dll);
     penghapusan itu ikut. 51 berkas ekspor liar di folder akar yang dibawa upstream

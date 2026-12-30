@@ -34,11 +34,12 @@ URUTAN (jalankan berurutan menurut nomor folder, lalu nama berkas)
       70 tabel baru dari upstream (struktur saja). Tabel alergi_pasien lama rsam
       (8 kolom, tidak dipakai kode) otomatis diganti namanya menjadi alergi_pasien_lama.
   10_update_upstream/02_kolom_baru.sql
-      3.240 kolom baru (id_observation_*, id_condition_*, id_careplan_*, id_composition,
-      dan lain-lain, untuk SATUSEHAT) pada tabel yang sudah ada. TIDAK menyentuh 7 tabel
-      yang formnya masih versi rsam: penilaian_awal_keperawatan_ranap (+masalah/rencana),
-      penilaian_awal_keperawatan_kebidanan_ranap, penilaian_awal_keperawatan_ranap_bayi
-      (+masalah/rencana).
+      3.421 kolom baru (id_observation_*, id_condition_*, id_careplan_*, id_composition,
+      dan lain-lain, untuk SATUSEHAT) pada tabel yang sudah ada. Pada 7 tabel
+      penilaian_awal_keperawatan_ranap (+masalah/rencana), ..._kebidanan_ranap dan
+      ..._ranap_bayi (+masalah/rencana) kolom baru ditambahkan DI UJUNG tabel (tanpa AFTER),
+      setelah 7 kolom Perencanaan Pulang rsam, agar INSERT posisional form versi rsam+upstream
+      cocok. Jalankan folder 3_perencanaan_pulang lebih dulu seperti biasa (urutan folder).
   10_update_upstream/03_ubah_tipe_kolom.sql
       86 pelebaran kolom (varchar lebih panjang, nilai enum bertambah).
   10_update_upstream/04_hak_akses_user_lanjutan.sql
@@ -70,8 +71,10 @@ CATATAN PENTING
 CATATAN folder 10_update_upstream
   Diuji pada salinan database rsam (MariaDB 10.11): skrip 1 sampai 9 lalu 10_01 sampai
   10_05 dijalankan dua kali berturut-turut tanpa galat. Setelah itu struktur semua tabel
-  yang berubah sama dengan upstream (kolom dan urutannya), tabel user berisi 1287 kolom,
-  dan jumlah nilai pada 1.940 perintah INSERT posisional di kode sama dengan jumlah kolom tabel.
+  yang berubah sama dengan upstream (kolom dan urutannya; pengecualian 7 tabel penilaian awal
+  ranap/kebidanan/bayi: kolom rsam tetap sebelum kolom baru upstream), tabel user berisi 1287
+  kolom, dan jumlah nilai pada 1.946 perintah INSERT posisional di kode sama dengan jumlah
+  kolom tabel. Jumlah kolom akhir: ranap 257, kebidanan_ranap 237, ranap_bayi 238.
 
 TIDAK DIPAKAI CABANG INI
   Filter kamar ranap (mapping_kelompok_ranap) hanya ada di cabang rsph.
