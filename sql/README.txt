@@ -29,6 +29,25 @@ URUTAN (jalankan berurutan menurut nomor folder, lalu nama berkas)
       38 kolom hak akses baru dari upstream pada tabel user. Hanya untuk cabang
       rsam-jdk25: akses.java dan DlgUser.java di cabang itu sudah menyertakannya.
       WAJIB dijalankan sebelum aplikasi hasil build cabang itu dibuka.
+  10_update_upstream/  (hanya cabang rsam-jdk25; jalankan SETELAH folder 1 sampai 9)
+  10_update_upstream/01_tabel_baru.sql
+      70 tabel baru dari upstream (struktur saja). Tabel alergi_pasien lama rsam
+      (8 kolom, tidak dipakai kode) otomatis diganti namanya menjadi alergi_pasien_lama.
+  10_update_upstream/02_kolom_baru.sql
+      3.240 kolom baru (id_observation_*, id_condition_*, id_careplan_*, id_composition,
+      dan lain-lain, untuk SATUSEHAT) pada tabel yang sudah ada. TIDAK menyentuh 7 tabel
+      yang formnya masih versi rsam: penilaian_awal_keperawatan_ranap (+masalah/rencana),
+      penilaian_awal_keperawatan_kebidanan_ranap, penilaian_awal_keperawatan_ranap_bayi
+      (+masalah/rencana).
+  10_update_upstream/03_ubah_tipe_kolom.sql
+      86 pelebaran kolom (varchar lebih panjang, nilai enum bertambah).
+  10_update_upstream/04_hak_akses_user_lanjutan.sql
+      12 kolom hak akses upstream lanjutan pada tabel user. WAJIB (login gagal tanpanya).
+  10_update_upstream/05_data_master_awal.sql
+      Data master awal untuk tabel baru (masalah/rencana keperawatan intensif, item PCRA/ICRA).
+  10_update_upstream/06_index_opsional.sql
+      OPSIONAL: 32 index tanggal untuk mempercepat laporan. Lambat pada tabel besar,
+      jalankan di luar jam pelayanan.
 
 CARA MENJALANKAN
   Pilih database SIMRS yang dipakai (USE nama_database;) lalu jalankan skrip
@@ -47,6 +66,12 @@ CATATAN PENTING
   penandaan_lokasi_luka sudah ada (foreign key). Pada database kosong yang
   hanya berisi sik.sql dari repo, skrip itu akan gagal sampai tabel tersebut
   dibuat (misalnya dari sik.sql resmi yang lebih baru).
+
+CATATAN folder 10_update_upstream
+  Diuji pada salinan database rsam (MariaDB 10.11): skrip 1 sampai 9 lalu 10_01 sampai
+  10_05 dijalankan dua kali berturut-turut tanpa galat. Setelah itu struktur semua tabel
+  yang berubah sama dengan upstream (kolom dan urutannya), tabel user berisi 1287 kolom,
+  dan jumlah nilai pada 1.940 perintah INSERT posisional di kode sama dengan jumlah kolom tabel.
 
 TIDAK DIPAKAI CABANG INI
   Filter kamar ranap (mapping_kelompok_ranap) hanya ada di cabang rsph.

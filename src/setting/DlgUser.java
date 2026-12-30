@@ -84,9 +84,9 @@ public class DlgUser extends javax.swing.JDialog {
                 "[U]Set Embalase & Tuslah","[U]Tracer Login","[U]Display Antrian Registrasi & Poli","[U]Set Harga Obat","[U]Set Penggunaan Tarif","[U]Set Oto Ralan","[U]Biaya Harian Kamar",
                 "[U]Biaya Masuk Sekali","[U]Set RM","[A]Billing Ralan","[A]Billing Ranap","[I]Detail JM Dokter","[A]IGD","[B]Barcode Ralan","[B]Barcode Ranap",
                 "[U]Set Harga Obat Ralan","[U]Set Harga Obat Ranap","[J]Penyakit AFP & PD3I","[J]Surveilans AFP & PD3I","[J]Surveilans Ralan","[M]Diagnosa Pasien",
-                "[J]Surveilans Ranap","[J]Pny.Tdk Menular Ranap","[J]Pny.Tdk Menular Ralan","[J]Kunjungan Ralan","[J]RL 3.2 Rawat Darurat","[J]RL 3.3 Gigi dan Mulut","[J]RL 3.7 Radiologi","[J]RL 3.8 Laboratorium","[I]Harian Dokter Ralan",
-                "[C]SMS Gateway","[C]Sidik Jari","[C]Jam Presensi","[C]Jadwal Pegawai","[H]Barcode Parkir","[U]Set Billing","[A]DPJP Ranap","[D]Mutasi Obat/Alkes/BHP","[J]RL 3.4 Kebidanan","[J]RL 3.6 Pembedahan",
-                "[I]Fee Visit Dokter","[I]Fee Bacaan EKG","[I]Fee Rujukan Rontgen","[I]Fee Rujukan Ranap","[I]Fee Periksa Ralan","[K]Akun Bayar","[K]Bayar Pesan Obat",
+                "[J]Surveilans Ranap","[J]Pny.Tdk Menular Ranap","[J]Pny.Tdk Menular Ralan","[J]Kunjungan Ralan","[J]RL 3.2 Rawat Darurat","[J]RL 3.3 Gigi dan Mulut","[J]RL 3.7 Radiologi","[J]RL 3.8 Laboratorium",
+                "[I]Harian Dokter Ralan","[C]SMS Gateway","[C]Sidik Jari","[C]Jam Presensi","[C]Jadwal Pegawai","[H]Barcode Parkir","[U]Set Billing","[A]DPJP Ranap","[D]Mutasi Obat/Alkes/BHP","[J]RL 3.4 Kebidanan",
+                "[J]RL 3.6 Pembedahan","[I]Fee Visit Dokter","[I]Fee Bacaan EKG","[I]Fee Rujukan Rontgen","[I]Fee Rujukan Ranap","[I]Fee Periksa Ralan","[K]Akun Bayar","[K]Bayar Pesan Obat",
                 "[I]Obat Per Dokter Peresep","[E]Jenis Barang Non Medis","[K]Pemasukkan Lain-Lain","[K]Pengaturan Rekening","[U]Closing Kasir","[U]Set Keterlambatan Presensi",
                 "[U]Set Harga Kamar","[I]Rekap Per Shift","[L]Cek NIK","[L]Cek No.Kartu","[L]Riwayat Rujukan PCare di VClaim","[I]Obat Per Cara Bayar","[J]Kunjungan Ranap",
                 "[K]Bayar Piutang","[I]Payment Point","[L]Cek No.Rujukan PCare di VClaim","[J]ICD 9","[D]Darurat Stok","[M]Retensi Data R.M.","[C]Temporary Presensi",
@@ -300,6 +300,9 @@ public class DlgUser extends javax.swing.JDialog {
                 "[R]Pengingat Monitoring ICRA","[R]Analisis Temuan PCRA","[R]Analisis Temuan ICRA","[R]Rekap Kinerja Kontraktor PCRA/ICRA","[R]Rekap Kepatuhan Monitoring PCRA",
                 "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP","[C]Rekap Kepatuhan Bundle HAIs","[C]Rekap Kepatuhan Audit PPI",
                 "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat",
+                "[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Mapping Jenis Bayar Satu Sehat","[L]Coverage/Kepesertaan Pasien Satu Sehat","[M]Pengkajian Awal Keperawatan Intensif Dewasa",
+                "[M]Master Masalah Keperawatan HCU/ICU","[M]Master Rencana Keperawatan HCU/ICU","[M]Pengkajian Awal Keperawatan Intensif Anak","[M]Master Masalah Keperawatan PICU",
+                "[M]Master Rencana Keperawatan PICU","[M]Pengkajian Awal Keperawatan Intensif Neonatus","[M]Master Masalah Keperawatan NICU","[M]Master Rencana Keperawatan NICU",
                 "[M]Penandaan Lokasi Luka",
                 "[M]Catatan Durante Anestesi",
                 "[M]Catatan Observasi Ruang Pulih",
@@ -644,7 +647,9 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
-                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class,
+                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
+                java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
+                java.lang.Boolean.class,
                 java.lang.Boolean.class,
                 java.lang.Boolean.class,
                 java.lang.Boolean.class,
@@ -670,7 +675,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1277;i++) {
+        for (i = 0; i < 1289;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0: column.setPreferredWidth(130); break;
@@ -1755,18 +1760,30 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1262: column.setPreferredWidth(308); break;
                 case 1263: column.setPreferredWidth(183); break;
                 case 1264: column.setPreferredWidth(140); break;
-                case 1265: column.setPreferredWidth(150); break;
-                case 1266: column.setPreferredWidth(165); break;
-                case 1267: column.setPreferredWidth(200); break;
-                case 1268: column.setPreferredWidth(165); break;
-                case 1269: column.setPreferredWidth(215); break;
-                case 1270: column.setPreferredWidth(199); break;
-                case 1271: column.setPreferredWidth(215); break;
-                case 1272: column.setPreferredWidth(231); break;
-                case 1273: column.setPreferredWidth(231); break;
-                case 1274: column.setPreferredWidth(239); break;
-                case 1275: column.setPreferredWidth(160); break;
-                case 1276: column.setPreferredWidth(135); break;
+                case 1265: column.setPreferredWidth(232); break;
+                case 1266: column.setPreferredWidth(175); break;
+                case 1267: column.setPreferredWidth(223); break;
+                case 1268: column.setPreferredWidth(252); break;
+                case 1269: column.setPreferredWidth(213); break;
+                case 1270: column.setPreferredWidth(215); break;
+                case 1271: column.setPreferredWidth(240); break;
+                case 1272: column.setPreferredWidth(194); break;
+                case 1273: column.setPreferredWidth(195); break;
+                case 1274: column.setPreferredWidth(261); break;
+                case 1275: column.setPreferredWidth(194); break;
+                case 1276: column.setPreferredWidth(196); break;
+                case 1277: column.setPreferredWidth(150); break;
+                case 1278: column.setPreferredWidth(165); break;
+                case 1279: column.setPreferredWidth(200); break;
+                case 1280: column.setPreferredWidth(165); break;
+                case 1281: column.setPreferredWidth(215); break;
+                case 1282: column.setPreferredWidth(199); break;
+                case 1283: column.setPreferredWidth(215); break;
+                case 1284: column.setPreferredWidth(231); break;
+                case 1285: column.setPreferredWidth(231); break;
+                case 1286: column.setPreferredWidth(239); break;
+                case 1287: column.setPreferredWidth(160); break;
+                case 1288: column.setPreferredWidth(135); break;
                 default: column.setPreferredWidth(133); break;
             }
         }
@@ -2197,7 +2214,8 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
@@ -2229,7 +2247,7 @@ public class DlgUser extends javax.swing.JDialog {
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
-                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -3542,18 +3560,30 @@ public class DlgUser extends javax.swing.JDialog {
                     "penilaian_awal_keperawatan_invasif_non_bedah='"+tbUser.getValueAt(i,1262).toString()+"',"+
                     "satu_sehat_kirim_nutritionorder='"+tbUser.getValueAt(i,1263).toString()+"',"+
                     "satu_sehat_mapping_diet='"+tbUser.getValueAt(i,1264).toString()+"',"+
-                    "penandaan_lokasi_luka='"+tbUser.getValueAt(i,1265).toString()+"',"+
-                    "catatan_durante_anestesi='"+tbUser.getValueAt(i,1266).toString()+"',"+
-                    "catatan_observasi_ruang_pulih='"+tbUser.getValueAt(i,1267).toString()+"',"+
-                    "skor_padss_pasca_anestesi='"+tbUser.getValueAt(i,1268).toString()+"',"+
-                    "pelaksanaan_pencegahan_jatuh_dewasa='"+tbUser.getValueAt(i,1269).toString()+"',"+
-                    "pelaksanaan_pencegahan_jatuh_anak='"+tbUser.getValueAt(i,1270).toString()+"',"+
-                    "pelaksanaan_pencegahan_jatuh_lansia='"+tbUser.getValueAt(i,1271).toString()+"',"+
-                    "pelaksanaan_pencegahan_jatuh_neonatus='"+tbUser.getValueAt(i,1272).toString()+"',"+
-                    "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(i,1273).toString()+"',"+
-                    "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(i,1274).toString()+"',"+
-                    "handover='"+tbUser.getValueAt(i,1275).toString()+"',"+
-                    "validasi_handover='"+tbUser.getValueAt(i,1276).toString()+"'")==true){
+                    "penilaian_awal_fungsi_kognitif_moca_ina='"+tbUser.getValueAt(i,1265).toString()+"',"+
+                    "satu_sehat_mapping_penjab='"+tbUser.getValueAt(i,1266).toString()+"',"+
+                    "satu_sehat_coverage='"+tbUser.getValueAt(i,1267).toString()+"',"+
+                    "penilaian_awal_keperawatan_intensif_dewasa='"+tbUser.getValueAt(i,1268).toString()+"',"+
+                    "master_masalah_keperawatan_intensif='"+tbUser.getValueAt(i,1269).toString()+"',"+
+                    "master_rencana_keperawatan_intensif='"+tbUser.getValueAt(i,1270).toString()+"',"+
+                    "penilaian_awal_keperawatan_intensif_anak='"+tbUser.getValueAt(i,1271).toString()+"',"+
+                    "master_masalah_keperawatan_intensif_anak='"+tbUser.getValueAt(i,1272).toString()+"',"+
+                    "master_rencana_keperawatan_intensif_anak='"+tbUser.getValueAt(i,1273).toString()+"',"+
+                    "penilaian_awal_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1274).toString()+"',"+
+                    "master_masalah_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1275).toString()+"',"+
+                    "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1276).toString()+"',"+
+                    "penandaan_lokasi_luka='"+tbUser.getValueAt(i,1277).toString()+"',"+
+                    "catatan_durante_anestesi='"+tbUser.getValueAt(i,1278).toString()+"',"+
+                    "catatan_observasi_ruang_pulih='"+tbUser.getValueAt(i,1279).toString()+"',"+
+                    "skor_padss_pasca_anestesi='"+tbUser.getValueAt(i,1280).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_dewasa='"+tbUser.getValueAt(i,1281).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_anak='"+tbUser.getValueAt(i,1282).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_lansia='"+tbUser.getValueAt(i,1283).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_neonatus='"+tbUser.getValueAt(i,1284).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(i,1285).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(i,1286).toString()+"',"+
+                    "handover='"+tbUser.getValueAt(i,1287).toString()+"',"+
+                    "validasi_handover='"+tbUser.getValueAt(i,1288).toString()+"'")==true){
                     emptTeks();
                 }
             }         
@@ -5103,18 +5133,30 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         "penilaian_awal_keperawatan_invasif_non_bedah='"+tbUser.getValueAt(barisdicopy,1262).toString()+"',"+
                                         "satu_sehat_kirim_nutritionorder='"+tbUser.getValueAt(barisdicopy,1263).toString()+"',"+
                                         "satu_sehat_mapping_diet='"+tbUser.getValueAt(barisdicopy,1264).toString()+"',"+
-                                        "penandaan_lokasi_luka='"+tbUser.getValueAt(barisdicopy,1265).toString()+"',"+
-                                        "catatan_durante_anestesi='"+tbUser.getValueAt(barisdicopy,1266).toString()+"',"+
-                                        "catatan_observasi_ruang_pulih='"+tbUser.getValueAt(barisdicopy,1267).toString()+"',"+
-                                        "skor_padss_pasca_anestesi='"+tbUser.getValueAt(barisdicopy,1268).toString()+"',"+
-                                        "pelaksanaan_pencegahan_jatuh_dewasa='"+tbUser.getValueAt(barisdicopy,1269).toString()+"',"+
-                                        "pelaksanaan_pencegahan_jatuh_anak='"+tbUser.getValueAt(barisdicopy,1270).toString()+"',"+
-                                        "pelaksanaan_pencegahan_jatuh_lansia='"+tbUser.getValueAt(barisdicopy,1271).toString()+"',"+
-                                        "pelaksanaan_pencegahan_jatuh_neonatus='"+tbUser.getValueAt(barisdicopy,1272).toString()+"',"+
-                                        "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(barisdicopy,1273).toString()+"',"+
-                                        "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(barisdicopy,1274).toString()+"',"+
-                                        "handover='"+tbUser.getValueAt(barisdicopy,1275).toString()+"',"+
-                                        "validasi_handover='"+tbUser.getValueAt(barisdicopy,1276).toString()+"'");
+                                        "penilaian_awal_fungsi_kognitif_moca_ina='"+tbUser.getValueAt(barisdicopy,1265).toString()+"',"+
+                                        "satu_sehat_mapping_penjab='"+tbUser.getValueAt(barisdicopy,1266).toString()+"',"+
+                                        "satu_sehat_coverage='"+tbUser.getValueAt(barisdicopy,1267).toString()+"',"+
+                                        "penilaian_awal_keperawatan_intensif_dewasa='"+tbUser.getValueAt(barisdicopy,1268).toString()+"',"+
+                                        "master_masalah_keperawatan_intensif='"+tbUser.getValueAt(barisdicopy,1269).toString()+"',"+
+                                        "master_rencana_keperawatan_intensif='"+tbUser.getValueAt(barisdicopy,1270).toString()+"',"+
+                                        "penilaian_awal_keperawatan_intensif_anak='"+tbUser.getValueAt(barisdicopy,1271).toString()+"',"+
+                                        "master_masalah_keperawatan_intensif_anak='"+tbUser.getValueAt(barisdicopy,1272).toString()+"',"+
+                                        "master_rencana_keperawatan_intensif_anak='"+tbUser.getValueAt(barisdicopy,1273).toString()+"',"+
+                                        "penilaian_awal_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1274).toString()+"',"+
+                                        "master_masalah_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1275).toString()+"',"+
+                                        "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1276).toString()+"',"+
+                                        "penandaan_lokasi_luka='"+tbUser.getValueAt(barisdicopy,1277).toString()+"',"+
+                                        "catatan_durante_anestesi='"+tbUser.getValueAt(barisdicopy,1278).toString()+"',"+
+                                        "catatan_observasi_ruang_pulih='"+tbUser.getValueAt(barisdicopy,1279).toString()+"',"+
+                                        "skor_padss_pasca_anestesi='"+tbUser.getValueAt(barisdicopy,1280).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_dewasa='"+tbUser.getValueAt(barisdicopy,1281).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_anak='"+tbUser.getValueAt(barisdicopy,1282).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_lansia='"+tbUser.getValueAt(barisdicopy,1283).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_neonatus='"+tbUser.getValueAt(barisdicopy,1284).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(barisdicopy,1285).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(barisdicopy,1286).toString()+"',"+
+                                        "handover='"+tbUser.getValueAt(barisdicopy,1287).toString()+"',"+
+                                        "validasi_handover='"+tbUser.getValueAt(barisdicopy,1288).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -5464,7 +5506,10 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                             "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
                             "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
-                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penandaan_lokasi_luka,user.catatan_durante_anestesi,user.catatan_observasi_ruang_pulih,user.skor_padss_pasca_anestesi,user.pelaksanaan_pencegahan_jatuh_dewasa,user.pelaksanaan_pencegahan_jatuh_anak,user.pelaksanaan_pencegahan_jatuh_lansia,user.pelaksanaan_pencegahan_jatuh_neonatus,user.pelaksanaan_pencegahan_jatuh_geriatri,user.pelaksanaan_pencegahan_jatuh_psikiatri,user.handover,user.validasi_handover from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
+                            "user.satu_sehat_mapping_penjab,user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
+                            "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
+                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.penandaan_lokasi_luka,user.catatan_durante_anestesi,user.catatan_observasi_ruang_pulih,user.skor_padss_pasca_anestesi,user.pelaksanaan_pencegahan_jatuh_dewasa,user.pelaksanaan_pencegahan_jatuh_anak,user.pelaksanaan_pencegahan_jatuh_lansia,user.pelaksanaan_pencegahan_jatuh_neonatus,user.pelaksanaan_pencegahan_jatuh_geriatri,user.pelaksanaan_pencegahan_jatuh_psikiatri,user.handover,user.validasi_handover from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -6744,6 +6789,18 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                            rs.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah"),
                                            rs.getBoolean("satu_sehat_kirim_nutritionorder"),
                                            rs.getBoolean("satu_sehat_mapping_diet"),
+                                           rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina"),
+                                           rs.getBoolean("satu_sehat_mapping_penjab"),
+                                           rs.getBoolean("satu_sehat_coverage"),
+                                           rs.getBoolean("penilaian_awal_keperawatan_intensif_dewasa"),
+                                           rs.getBoolean("master_masalah_keperawatan_intensif"),
+                                           rs.getBoolean("master_rencana_keperawatan_intensif"),
+                                           rs.getBoolean("penilaian_awal_keperawatan_intensif_anak"),
+                                           rs.getBoolean("master_masalah_keperawatan_intensif_anak"),
+                                           rs.getBoolean("master_rencana_keperawatan_intensif_anak"),
+                                           rs.getBoolean("penilaian_awal_keperawatan_intensif_neonatus"),
+                                           rs.getBoolean("master_masalah_keperawatan_intensif_neonatus"),
+                                           rs.getBoolean("master_rencana_keperawatan_intensif_neonatus"),
                                            rs.getBoolean("penandaan_lokasi_luka"),
                                            rs.getBoolean("catatan_durante_anestesi"),
                                            rs.getBoolean("catatan_observasi_ruang_pulih"),
@@ -8023,6 +8080,18 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                        rs.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah"),
                                        rs.getBoolean("satu_sehat_kirim_nutritionorder"),
                                        rs.getBoolean("satu_sehat_mapping_diet"),
+                                       rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina"),
+                                       rs.getBoolean("satu_sehat_mapping_penjab"),
+                                       rs.getBoolean("satu_sehat_coverage"),
+                                       rs.getBoolean("penilaian_awal_keperawatan_intensif_dewasa"),
+                                       rs.getBoolean("master_masalah_keperawatan_intensif"),
+                                       rs.getBoolean("master_rencana_keperawatan_intensif"),
+                                       rs.getBoolean("penilaian_awal_keperawatan_intensif_anak"),
+                                       rs.getBoolean("master_masalah_keperawatan_intensif_anak"),
+                                       rs.getBoolean("master_rencana_keperawatan_intensif_anak"),
+                                       rs.getBoolean("penilaian_awal_keperawatan_intensif_neonatus"),
+                                       rs.getBoolean("master_masalah_keperawatan_intensif_neonatus"),
+                                       rs.getBoolean("master_rencana_keperawatan_intensif_neonatus"),
                                        rs.getBoolean("penandaan_lokasi_luka"),
                                        rs.getBoolean("catatan_durante_anestesi"),
                                        rs.getBoolean("catatan_observasi_ruang_pulih"),

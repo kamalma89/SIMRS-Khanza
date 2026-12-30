@@ -3,13 +3,13 @@ BACA DULU - cabang rsam-jdk25 (salinan UJI untuk JDK 25)
 
 TUJUAN
 Salinan cabang rsam untuk mencoba SIMRS Khanza di JDK 25, tanpa mengganggu
-cabang rsam. Source Java sama dengan rsam (commit 6470a8d2f), KECUALI dua
-berkas hak akses (fungsi/akses.java dan setting/DlgUser.java) yang sudah
-digabung dengan versi terbaru upstream; lihat bagian HAK AKSES di bawah.
+cabang rsam. Dasarnya source rsam (commit 6470a8d2f). Per 30 Des 2026 cabang ini
+digabung dengan upstream sampai commit b466f50655; lihat bagian PEMBARUAN UPSTREAM
+dan HAK AKSES di bawah.
 Pengaturan Java proyek tetap 1.8 (javac.source/target=1.8): kode dikompilasi
 seperti biasa, yang berbeda hanya JDK yang menjalankannya.
 
-YANG DITAMBAH / DIUBAH (9 berkas dibanding rsam)
+YANG DITAMBAH / DIUBAH (9 berkas pertama dibanding rsam, di luar pembaruan upstream)
   1. manifest.mf                   baru  Add-Opens dan Enable-Native-Access
                                          untuk jalan lewat "java -jar"
   2. nbproject/project.properties  ubah  hanya baris run.jvmargs
@@ -27,19 +27,45 @@ JANGAN digabung (merge) ke cabang rsam. run.jvmargs di sini berisi opsi
 --enable-native-access yang tidak dikenal JDK 15, sehingga JDK 15 menolak
 start. Cabang rsam tetap untuk JDK 15.
 
+PEMBARUAN UPSTREAM (30 Des 2026, commit upstream b466f50655)
+  Digabung dari mas-elkhanza/simrs-khanza (7.000-an berkas berubah). Cara: gabung tiga
+  arah memakai titik temu ae52197de7 (upstream per 10 Nov 2026), 33 konflik diselesaikan satu per satu.
+  - Java proyek TETAP 1.8. Satu perubahan agar tetap Java 8: teks multi-baris (text block,
+    fitur Java 15) di RMRiwayatPerawatan diganti rangkaian string.
+  - Kompilasi seluruh source (1.756 berkas .java) dengan JDK 25 -source 8 -target 8: 0 galat.
+  - WAJIB: jalankan sql\1_... sampai sql\9_... lalu sql\10_update_upstream\01 sampai 05
+    di database (urutan di sql\README.txt). Tanpa itu login gagal dan banyak form SATUSEHAT
+    baru gagal simpan. Cadangkan database dan coba dulu di salinan.
+  - Tetap versi rsam (konflik dengan perubahan upstream, kode + form + laporan satu paket):
+      RMPenilaianAwalKeperawatanRanap, RMPenilaianAwalKeperawatanKebidananRanap,
+      RMPenilaianAwalKeperawatanRanapBayiAnak, SuratPersetujuanPenolakanTindakan,
+      SuratPersetujuanUmum, dan 6 laporan jasper risiko jatuh (anak, dewasa, geriatri,
+      lansia, psikiatri, neonatus).
+    Akibat: kolom id_* SATUSEHAT TIDAK ditambahkan pada tabel penilaian_awal_keperawatan_ranap,
+    ..._kebidanan_ranap, ..._ranap_bayi (+masalah/rencana), karena INSERT posisional versi rsam
+    akan gagal bila kolom bertambah. Pengiriman Composition/Observation SATUSEHAT untuk tiga
+    form itu belum tersedia sampai form-nya digabung ulang dengan versi upstream.
+  - setting/database.xml tetap versi rsam (versi upstream berisi alamat contoh "tanyakemkes").
+  - Upstream menghapus sekitar 600 berkas (gambar unggahan pasien, cadangan .php~, ebook, dll);
+    penghapusan itu ikut. 51 berkas ekspor liar di folder akar yang dibawa upstream
+    (DataBarang.html, DataRegistrasiPeriksa.csv, RPP*.pdf, dan sejenisnya) sengaja TIDAK dimasukkan.
+  - Alamat SATUSEHAT Rekam Medis (SSRME) sudah ada di upstream: RMRiwayatPerawatan, URL di
+    setting/database.xml kunci URLRMESATUSEHAT.
+
 HAK AKSES (akses.java dan DlgUser.java) - BACA SEBELUM MEMBUKA APLIKASI
   Kedua berkas ini diperbarui dari upstream (mas-elkhanza/simrs-khanza) dengan
   tetap mempertahankan 12 hak buatan rsam: penandaan_lokasi_luka,
   catatan_durante_anestesi, catatan_observasi_ruang_pulih,
   skor_padss_pasca_anestesi, pelaksanaan_pencegahan_jatuh_{dewasa,anak,
   lansia,neonatus,geriatri,psikiatri}, handover, validasi_handover.
-  - WAJIB jalankan sql\9_akses_upstream\01_hak_akses_user_upstream.sql pada
+  - WAJIB jalankan sql\9_akses_upstream\01_hak_akses_user_upstream.sql dan
+    sql\10_update_upstream\04_hak_akses_user_lanjutan.sql (12 hak lagi) pada
     database SEBELUM aplikasi hasil build cabang ini dibuka. Tanpa itu
     akses.setData() gagal ("Column ... not found") dan LOGIN GAGAL, karena
     akses.java membaca semua kolom hak dari tabel user. Skrip aman diulang
     (ADD COLUMN IF NOT EXISTS, butuh MariaDB 10.0.2 atau lebih baru).
   - Untuk uji, pakai database SALINAN, bukan database produksi. Backup dulu.
-  - Ada 38 hak baru dari upstream (pcra_icra_*, rekap_kepatuhan_*,
+  - Ada 50 hak baru dari upstream (38 + 12 lanjutan; tabel user menjadi 1287 kolom) (pcra_icra_*, rekap_kepatuhan_*,
     hasil_usg_*, hasil_spirometri, laporan_meso, dan lain-lain). Formnya belum
     ada di rsam, jadi hak itu belum berpengaruh apa pun; barisnya hanya muncul
     sebagai kolom baru di form Hak Akses User.
